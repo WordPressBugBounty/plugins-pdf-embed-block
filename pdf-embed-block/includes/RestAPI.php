@@ -48,11 +48,7 @@ class RestAPI {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to manage options.', 'pdf-embed-block' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_POST['options'] is a JSON string, sanitized after json_decode.
-		$options_raw = isset( $_POST['options'] ) ? wp_unslash( $_POST['options'] ) : '';
-		if ( is_string( $options_raw ) ) {
-			$options_raw = json_decode( $options_raw, true );
-		}
+		$options_raw = isset( $_POST['options'] ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['options'] ) ), true ) : array();
 
 		$sanitized = array(
 			'showDownloadPDF' => isset( $options_raw['showDownloadPDF'] ) ? filter_var( $options_raw['showDownloadPDF'], FILTER_VALIDATE_BOOLEAN ) : false,

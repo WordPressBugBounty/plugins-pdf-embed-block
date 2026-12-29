@@ -8,49 +8,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Enqueue {
     function __construct() {
-        add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
-        add_action( 'script_loader_tag', [$this, 'scriptLoaderTag'], 10, 3 );
+        add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
         add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
-        add_action( 'wp_head', [$this, 'injectBplgData'] );
-        add_action( 'admin_head', [$this, 'injectBplgData'] );
     }
 
-
-    function enqueueBlockAssets(){
-        // adobe viewer
-		wp_register_script( 
-            'adobe-viewer', 
-            'https://documentcloud.adobe.com/view-sdk/viewer.js', 
-            [], 
-            PEB_PLUGIN_VERSION,
-            false 
-        );
-
-        wp_localize_script(
-            'wp-blocks',
-            'PEB_BLOCK_DATA',
-            [
-                'disabledBlocks'      => [],
-                'isPremium'           => false,
-                'globalViewerOptions' => function_exists('pebGetGlobalViewerOptions') ? pebGetGlobalViewerOptions() : [],
-            ]
-        );
-	}
-
-	function injectBplgData() {
-		$data = [
-			'pdfjs_url'           => PEB_DIR_URL . 'public/pdfjs/web/viewer.html',
-			'globalViewerOptions' => function_exists('pebGetGlobalViewerOptions') ? pebGetGlobalViewerOptions() : [],
-		];
-		echo '<script>window.BPLG_DATA = ' . wp_json_encode( $data ) . ';</script>' . "\n";
-	}
-
-
-	function scriptLoaderTag( $tag, $handle, $src ){
-		if($handle === 'adobe-viewer'){
-			return "<script src='https://documentcloud.adobe.com/view-sdk/viewer.js'></script>"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
-		}
-		return $tag;
+	// Global viewer options for the block editor. The frontend gets them from render.php.
+	function enqueueBlockEditorAssets() {
+		wp_add_inline_script(
+			'peb-pdf-embed-editor-script',
+			'window.PEB_BLOCK_DATA = ' . wp_json_encode( [ 'globalViewerOptions' => pebGetGlobalViewerOptions() ] ) . ';',
+			'before'
+		);
 	}
 
     function adminEnqueueScripts($screen){

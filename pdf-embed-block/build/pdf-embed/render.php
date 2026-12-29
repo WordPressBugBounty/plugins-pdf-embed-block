@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     $id = wp_unique_id( 'pebPDFEmbed-' ); 
     $global_options = function_exists( 'pebGetGlobalViewerOptions' ) ? pebGetGlobalViewerOptions() : [];
     $props = [
-        'attributes'          => $attributes,
+        'attributes'          => pdfeb_clean_attributes( $attributes ),
         'pebAPIKey'           => get_option( 'pebAPIKey' ),
         'globalViewerOptions' => $global_options,
     ]; 

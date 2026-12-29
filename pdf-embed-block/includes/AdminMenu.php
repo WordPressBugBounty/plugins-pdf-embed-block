@@ -51,8 +51,6 @@ class AdminMenu {
                 id='pebCurrentBplDashboard'
                 data-info='<?php echo esc_attr( wp_json_encode( [
                     'version' => PEB_PLUGIN_VERSION,
-                    'isPremium' => false,
-                    'hasPro' => false,
                     'adminUrl' => admin_url(),
                     'deleteDataOnUninstall' => (bool) get_option( 'peb_delete_data_on_uninstall', false ),
                     'uninstallNonce'        => wp_create_nonce( 'peb_uninstall_nonce' ),

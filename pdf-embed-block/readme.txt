@@ -1,10 +1,10 @@
 === PDF Embed Block – share documents right inside your posts ===
 Contributors: bplugins, abuhayat, taninrahman, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, pdf, embed pdf, display pdf, Gutenberg block
+Tags: block, pdf, embed pdf, display pdf, pdf embedder
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.3.4
+Tested up to: 7.2
+Stable tag: 1.3.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -44,24 +44,93 @@ Whether you're a content creator, educator, or business professional, the PDF Em
 
 = How to use =
 - First, install the PDF Embed Block plugin
+- Get a free Adobe PDF Embed API client ID (API key) from [Adobe's website](https://documentcloud.adobe.com/dc-integration-creation-app-cdn/main.html?api=pdf-embed-api). **The plugin needs this key: no PDF is displayed without it.**
 - Add the PDF Embed Block from the block category called "Widgets" in the Gutenberg editor.
+- Paste the client ID in the block and click "Save Key". An administrator does this once, and it works for every PDF on your site.
+- Upload a PDF, choose one from the Media Library, or paste its link.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
 * For installation help click on Installation Tab
 
 
+== External Services ==
+
+PDF Embed Block shows PDFs with Adobe's viewer, so it needs the Adobe service below. The other services are used only in your WordPress admin area. Links to our documentation, demos, pricing and support open only when you click them.
+
+= Adobe PDF Embed API =
+
+* **Service:** Adobe – `https://documentcloud.adobe.com`
+* **What it does:** Provides the viewer that shows your PDFs. It needs a free API key (client ID) from Adobe.
+* **When:** Only after an administrator saves an API key, and only where a PDF is selected in the block. Adobe's script then loads when someone opens a page that shows the PDF, and when you open that PDF's block in an editor.
+* **What data is sent:** The visitor's browser loads the script from Adobe and passes it your client ID, the PDF's web address, its file name and its media ID. Adobe receives the visitor's IP address and browser details. [Adobe says](https://developer.adobe.com/document-services/docs/overview/pdf-embed-api/gettingstarted/) it also collects the address of the page, the device type, the embed mode, the PDF's size and number of pages, and loading times, and that the content of the PDF is not sent to its servers.
+* **Terms of Use:** [https://www.adobe.com/legal/terms.html](https://www.adobe.com/legal/terms.html)
+* **Privacy Policy:** [https://www.adobe.com/privacy/policy.html](https://www.adobe.com/privacy/policy.html)
+
+= PDFs on other websites =
+
+If you paste a link to a PDF on another website, the visitor's browser loads the file from that website, which receives the visitor's IP address and browser details. That website's own terms and privacy policy apply.
+
+= Freemius =
+
+* **Service:** Freemius – `https://wp.freemius.com` and `https://checkout.freemius.com`
+* **What it does:** Handles optional usage data and the checkout for the Pro version.
+* **When the opt-in screen opens:** it appears once after activation. Nothing is sent to Freemius until you choose.
+* **If you click "Allow & Continue":** Freemius receives your first and last name, email address, site name and address, site language, admin address, a random site ID, and the WordPress, PHP and plugin versions.
+* **If you click "Skip":** none of this data is sent.
+* **If you click a purchase button:** the Freemius checkout page opens in a new tab. Its address contains only the plan, the number of sites and the billing period.
+* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
+* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
+
+= bPlugins API =
+
+* **Service:** bPlugins – `https://api.bplugins.com`
+* **What it does:** Passes the opt-in data between your site and Freemius.
+* **When:** Only if you opted in: when the opt-in finishes, when the plugin is activated or deactivated, and when you change your choices with the Opt In / Opt Out link on the Plugins screen.
+* **What data is sent:** The Freemius ID and keys created when you opted in. On activation, also your site name and address, language, random site ID, and the WordPress, PHP and plugin versions. On deactivation, your site address, the random site ID and the fact that the plugin is inactive. When you change your choices, your site address and the new choice.
+* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
+* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+
+= WordPress.org =
+
+* **Service:** WordPress.org – `https://ps.w.org`
+* **What it does:** Provides this plugin's own icon.
+* **When:** Only when an administrator opens PDF Embeds > Help & Demos.
+* **What data is sent:** The administrator's browser downloads the image, so WordPress.org receives the IP address and browser details.
+* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+
+
 == Source Code ==
 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**PDF Embed Block on GitHub**](https://github.com/bPlugins/pdf-embed-block-free)
+[**PDF Embed Block on GitHub**](https://github.com/bPlugins/pdf-embed-block-wp)
+
+The files in the `build` folder are made from the `src` folder of that repository. The tag with the same version number as this plugin holds the exact source of this version.
+
+= How to build =
+
+You need Git, Node.js 22.19 or later, and npm. The plugin and bpl-tools must be in the same parent folder.
+
+1. Download the plugin's source (replace [version] with the plugin's version number): `git clone --branch v[version] https://github.com/bPlugins/pdf-embed-block-wp.git pdf-embed-block`
+2. Download bpl-tools next to it: `git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git`
+3. Install the packages of bpl-tools: `cd bpl-tools && npm ci`
+4. Install the packages of the plugin and build it: `cd ../pdf-embed-block && npm ci && npm run build`. This also creates `pdf-embed-block.zip` in the plugin's folder
 
 = bpl-tools =
 
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* Version: 3.2.1 (commit 93af000)
+* Source / GitHub: https://github.com/bPlugins/bpl-tools/tree/v3.2.1
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* External services: none. The parts used in this plugin make no requests of their own.
+
+= Freemius Lite SDK =
+
+* Version: 2.3.5, included unchanged in `vendor/freemius-lite`
+* Source / GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5
+* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* Purpose: Shows the optional opt-in screen. Its build steps are in its own readme.
+* External services: Freemius and the bPlugins API, only after you opt in. See External Services above.
 
 
 = Feedback =
@@ -90,6 +159,13 @@ You can find the source code, report bugs, and contribute to the development of 
 
 == Installation ==
 
+= Required: a free Adobe API key =
+This plugin shows PDFs with the Adobe PDF Embed API, so you must register with Adobe for a free client ID (API key). No PDF is displayed without it.
+
+1. Install and activate the plugin in one of the ways below
+2. Get a free Adobe PDF Embed API client ID from [Adobe's website](https://documentcloud.adobe.com/dc-integration-creation-app-cdn/main.html?api=pdf-embed-api). Adobe asks for your website's domain: enter the domain where the PDFs will be shown
+3. Add the **PDF Embed** block to a page or post, paste the client ID in the block and click **Save Key**. You must be an administrator, and you only need to do this once
+
 = From Gutenberg Editor: =
 1. Go to the WordPress Block/Gutenberg Editor
 2. Search For **PDF Embed**
@@ -107,6 +183,10 @@ You can find the source code, report bugs, and contribute to the development of 
 
 
 == Frequently Asked Questions ==
+
+= Do I need an Adobe API key? =
+
+Yes. The plugin needs a free Adobe PDF Embed API client ID, and no PDF is displayed without it. [Get one from Adobe](https://documentcloud.adobe.com/dc-integration-creation-app-cdn/main.html?api=pdf-embed-api), then paste it in the block.
 
 = Is PDF Embed Block free? =
 
@@ -151,6 +231,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.3.5 - 29 Dec, 2026 =
+* **Security:** Block sizes, alignment and PDF links are now checked before they are used, so a user with limited access can no longer change how a page looks.
+* **Privacy:** Adobe's viewer script now loads only after you save an API key and select a PDF.
+* **Privacy:** The Welcome, Pricing, Feature Comparison and Our Plugins pages no longer load images or data from our servers.
+* **Added:** A note on the Settings page, and steps in the readme, for the free Adobe API key that the plugin needs.
+* **Added:** A full list of the external services the plugin uses, and its build steps, in the readme.
+* **Improved:** The block editor script is much smaller, so the editor loads faster.
+* **Improved:** Updated Freemius Lite SDK to 2.3.5. The free version no longer deactivates the Pro version.
+* **Changed:** Blocks saved with the Pro-only Lightbox or Full Window mode, or with custom spacing, border or shadow, now show the standard viewer.
+* **Fixed:** The block crashed on the Widgets screen.
+* **Fixed:** The shortcode caused a fatal error when its ID was missing or its post was empty.
+* **Fixed:** One block with broken data stopped every PDF on the page from loading.
+* **Removed:** The promotional banner on the WordPress Dashboard.
+* **Tested:** Compatible with WordPress 7.2.
 
 = 1.3.3 - 08 Aug, 2026 =
 * **Added:** Global PDF Viewer Settings Profile to configure default Download, Print, and Fullscreen options site-wide.

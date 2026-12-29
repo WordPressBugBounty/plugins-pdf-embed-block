@@ -43,3 +43,36 @@ if ( ! function_exists( 'pebGetGlobalViewerOptions' ) ) {
 		return array_merge( $defaults, $saved );
 	}
 }
+
+if ( ! function_exists( 'pdfeb_clean_attributes' ) ) {
+	/**
+	 * Checks the saved block values before they are printed.
+	 * Keep in step with src/pdf-embed/utils/sanitize.js, which runs the same checks in the browser.
+	 */
+	function pdfeb_clean_attributes( $attributes ) {
+		$attributes = is_array( $attributes ) ? $attributes : [];
+
+		// A positive number with a unit.
+		foreach ( [ 'width' => '100%', 'height' => '469px' ] as $name => $default ) {
+			$size = isset( $attributes[ $name ] ) && is_string( $attributes[ $name ] ) ? trim( $attributes[ $name ] ) : '';
+
+			$attributes[ $name ] = preg_match( '/^(\d+(\.\d*)?|\.\d+)(px|%|em|rem|vh|vw)$/iD', $size ) && (float) $size > 0 ? $size : $default;
+		}
+
+		$alignment               = $attributes['alignment'] ?? '';
+		$attributes['alignment'] = in_array( $alignment, [ 'left', 'center', 'right' ], true ) ? $alignment : 'center';
+
+		$c_id              = $attributes['cId'] ?? '';
+		$attributes['cId'] = is_string( $c_id ) && preg_match( '/^[A-Za-z0-9_-]{1,64}$/D', $c_id ) ? $c_id : '';
+
+		// http, https or an address on this site. The address itself is not changed, so saved PDFs keep working.
+		$url    = $attributes['file']['url'] ?? '';
+		$scheme = is_string( $url ) && preg_match( '/^([a-z][a-z0-9+.-]*):/i', preg_replace( '/[\x00-\x20]+/', '', $url ), $match ) ? strtolower( $match[1] ) : '';
+
+		if ( ! is_string( $url ) || ! in_array( $scheme, [ '', 'http', 'https' ], true ) ) {
+			$attributes['file']['url'] = '';
+		}
+
+		return $attributes;
+	}
+}

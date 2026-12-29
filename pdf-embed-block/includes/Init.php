@@ -17,9 +17,10 @@ class Init {
 			'pebPluginSettings',
 			'pebAPIKey',
 			[
-				'default'		=> '',
-				'show_in_rest'	=> true,
-				'type'			=> 'string'
+				'default'			=> '',
+				'show_in_rest'		=> true,
+				'type'				=> 'string',
+				'sanitize_callback'	=> 'sanitize_text_field'
 			]
 		);
 		

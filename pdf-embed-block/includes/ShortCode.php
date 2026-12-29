@@ -11,10 +11,12 @@ class Shortcode {
     }
 
     function peb_shortcode($atts){
-        $post_id = $atts['id'];
-        $post = get_post( $post_id );
+        $post_id = absint( $atts['id'] ?? 0 );
 
-        if ( !$post ) {
+        // get_post( 0 ) would return the current post.
+        $post = $post_id ? get_post( $post_id ) : null;
+
+        if ( ! $post ) {
             return '';
         }
 
@@ -47,6 +49,16 @@ class Shortcode {
 
     function displayContent( $post ){
         $blocks = parse_blocks( $post->post_content );
+
+        if ( empty( $blocks[0] ) ) {
+            return '';
+        }
+
+        // Older sites may use the id of a page or pattern that starts with the block. Show nothing else from it.
+        if ( 'pdf_embed' !== $post->post_type && 'peb/pdf-embed' !== $blocks[0]['blockName'] ) {
+            return '';
+        }
+
         return render_block( $blocks[0] );
     }
 }
